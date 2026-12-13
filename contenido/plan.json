@@ -1,0 +1,17 @@
+{
+  "nombre": "",
+  "examenes": [
+    { "n": "Git", "fecha": "+21T10:00" },
+    { "n": "HTML", "fecha": "+28T10:00" }
+  ],
+  "tareas": {
+    "+0": [ { "k": "L", "p": "Lección 1" }, { "k": "T", "p": "Tema 1" } ],
+    "+1": [ { "k": "R" }, { "k": "X", "t": "Ejercicios del Tema 1 (con soluciones)", "p": "Tema 1" } ],
+    "+2": [ { "k": "R" }, { "k": "T", "p": "Tema 2" }, { "k": "F" } ]
+  },
+  "sesiones": [
+    { "date": "+1", "time": "10:00", "title": "Repaso de Git" },
+    { "date": "+2", "time": "10:00", "title": "HTML esencial" },
+    { "date": "+4", "time": "18:00", "title": "Simulacro corto" }
+  ]
+}

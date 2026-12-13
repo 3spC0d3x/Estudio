@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GHOST//ESTUDIO</title>
+<style>
+:root{--bg:#030509;--panel:#0a0c12;--panel2:#0f121a;--line:#3a1420;--line2:#5a1d2c;--red:#ff405c;--cyan:#55f6ff;--yellow:#f5e642;--green:#5dff9d;--text:#e6e8ee;--muted:#8a90a0;
+--mono:Consolas,"Cascadia Mono","Courier New",monospace;--cond:Bahnschrift,"Arial Narrow","Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 "Segoe UI",system-ui,sans-serif}
+body{background-image:linear-gradient(rgba(85,246,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(85,246,255,.025) 1px,transparent 1px);background-size:32px 32px}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.015) 0 1px,transparent 1px 3px)}
+a{color:var(--cyan)}
+.top{position:sticky;top:0;z-index:5;display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:10px 20px;background:rgba(3,5,9,.92);border-bottom:1px solid var(--line2);backdrop-filter:blur(4px)}
+.brand{font:700 18px var(--cond);letter-spacing:.18em;color:var(--red);text-transform:uppercase}
+.brand b{color:var(--text);font-weight:400}
+.count{display:flex;gap:10px;flex-wrap:wrap;margin-left:auto}
+.chip{font:12px var(--mono);letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line2);background:var(--panel);padding:5px 10px}
+.chip strong{color:var(--yellow);font-size:14px}
+.menu-btn{display:none;background:none;border:1px solid var(--line2);color:var(--cyan);font:13px var(--mono);padding:6px 10px;cursor:pointer}
+.wrap{display:grid;grid-template-columns:290px 1fr;min-height:calc(100vh - 54px)}
+nav{border-right:1px solid var(--line);background:rgba(10,12,18,.85);padding:14px 10px;overflow:auto;position:sticky;top:54px;height:calc(100vh - 54px)}
+nav h4{font:600 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:16px 8px 6px}
+nav button{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;background:none;border:1px solid transparent;color:var(--text);padding:7px 10px;font:14px/1.3 "Segoe UI",sans-serif;cursor:pointer}
+nav button:hover{border-color:var(--line2);background:var(--panel2)}
+nav button.on{border-color:var(--red);background:rgba(255,64,92,.08);color:#fff}
+nav button .ok{color:var(--green);font:12px var(--mono)}
+main{padding:28px clamp(16px,4vw,56px) 80px;max-width:1000px;width:100%}
+h1,h2,h3,h4{font-family:var(--cond);letter-spacing:.04em;line-height:1.25}
+h1{font-size:30px;color:#fff;margin:0 0 6px;border-left:3px solid var(--red);padding-left:12px}
+h2{font-size:22px;color:var(--cyan);margin:34px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h3{font-size:18px;color:var(--yellow);margin:24px 0 8px}
+h4{font-size:16px;color:var(--text)}
+p,li{color:#d7dae2}
+strong{color:#fff}
+code{font:14px var(--mono);background:#11141d;border:1px solid #1d2230;padding:1px 5px;color:var(--cyan)}
+pre{background:#07090e;border:1px solid var(--line);border-left:3px solid var(--cyan);padding:14px;overflow:auto}
+pre code{background:none;border:0;padding:0;color:#cfe9ee;font-size:14px;line-height:1.5}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--panel2);font:600 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+blockquote{margin:12px 0;padding:10px 14px;border-left:3px solid var(--yellow);background:rgba(245,230,66,.05)}
+details{border:1px solid var(--line);background:var(--panel);padding:8px 12px;margin:12px 0}
+summary{cursor:pointer;color:var(--yellow);font:13px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.panel{border:1px solid var(--line2);background:var(--panel);padding:16px 18px;margin:16px 0}
+.btn{background:none;border:1px solid var(--cyan);color:var(--cyan);font:13px var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:8px 14px;cursor:pointer}
+.btn:hover{background:rgba(85,246,255,.1)}
+.btn.y{border-color:var(--yellow);color:var(--yellow)}
+.btn.r{border-color:var(--red);color:var(--red)}
+.btn.g{border-color:var(--green);color:var(--green)}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--muted);font-size:14px}
+/* tests */
+.quiz .q{border:1px solid var(--line);background:var(--panel);padding:12px 14px;margin:10px 0}
+.quiz .q p{margin:0 0 8px}
+.quiz .opts{display:flex;flex-direction:column;gap:6px}
+.quiz .opts.vf{flex-direction:row}
+.quiz .opt{text-align:left;background:#0d1017;border:1px solid #232838;color:var(--text);padding:7px 10px;cursor:pointer;font:15px "Segoe UI",sans-serif}
+.quiz .opt:hover{border-color:var(--cyan)}
+.quiz .opt.right{border-color:var(--green);background:rgba(93,255,157,.1)}
+.quiz .opt.wrong{border-color:var(--red);background:rgba(255,64,92,.12)}
+.score{font:14px var(--mono);color:var(--yellow)}
+/* flashcards */
+.card{min-height:150px;border:1px solid var(--line2);background:linear-gradient(180deg,#0d1018,#080a10);padding:22px;display:flex;flex-direction:column;justify-content:center;gap:10px;cursor:pointer;box-shadow:0 0 24px rgba(255,64,92,.06)}
+.card .lab{font:11px var(--mono);letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+.card .front{font:20px var(--cond);color:#fff}
+.card .back{font-size:17px;color:var(--cyan);border-top:1px dashed var(--line2);padding-top:10px}
+.bar{height:6px;background:#141824;border:1px solid var(--line)}
+.bar i{display:block;height:100%;background:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.tile{border:1px solid var(--line2);background:var(--panel);padding:14px;cursor:pointer}
+.tile:hover{border-color:var(--cyan)}
+.tile .t{font:600 16px var(--cond);color:#fff}
+.tile .s{font:12px var(--mono);color:var(--muted);margin-top:6px}
+.today{border-color:var(--yellow)}
+.pomo{display:flex;align-items:center;gap:8px;border:1px solid var(--line2);background:var(--panel);padding:4px 8px}
+.pomo .ph{font:11px var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--muted);min-width:92px}
+.pomo .ph.focus{color:var(--red)}.pomo .ph.brk{color:var(--green)}
+.pomo .clk{font:700 20px var(--mono);color:var(--yellow);min-width:66px;text-align:center;letter-spacing:.05em}
+.pomo button{background:none;border:1px solid #2a3040;color:var(--cyan);font:12px var(--mono);padding:4px 8px;cursor:pointer}
+.pomo button:hover{border-color:var(--cyan)}
+.pomo .dots{font:12px var(--mono);color:var(--muted)}
+.pomo .dots b{color:var(--red)}
+.pomo.ring{animation:ring 1s ease-in-out 6}
+@keyframes ring{50%{box-shadow:0 0 0 3px var(--yellow);border-color:var(--yellow)}}
+@media(max-width:820px){.pomo{order:3;width:100%;justify-content:space-between}}
+@media(prefers-reduced-motion:reduce){.pomo.ring{animation:none;border-color:var(--yellow)}}
+.lesson .lstep{border:1px solid var(--line2);background:var(--panel);padding:20px 22px;margin:14px 0;min-height:180px}
+.lesson .lq{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line2)}
+.lesson .lq .qt{font:600 18px var(--cond);color:#fff;margin-bottom:10px}
+.lesson .lopts{display:flex;flex-direction:column;gap:8px}
+.lesson .lopt{text-align:left;background:#0d1017;border:1px solid #232838;color:var(--text);padding:10px 12px;cursor:pointer;font:16px "Segoe UI",sans-serif}
+.lesson .lopt:hover:not(:disabled){border-color:var(--cyan)}
+.lesson .lopt.right{border-color:var(--green);background:rgba(93,255,157,.1)}
+.lesson .lopt.wrong{border-color:var(--red);background:rgba(255,64,92,.12)}
+.lesson .fb{margin-top:12px;padding:10px 14px;border-left:3px solid var(--green);background:rgba(93,255,157,.06)}
+.lesson .fb.bad{border-left-color:var(--red);background:rgba(255,64,92,.06)}
+.start{border-color:var(--yellow)!important;box-shadow:0 0 18px rgba(245,230,66,.08)}
+.hoy{border-color:var(--yellow)!important}
+.task{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #1a1e2a}
+.task .tt{flex:1;font-size:16px}
+.task.ok .tt{text-decoration:line-through;color:var(--muted)}
+.tchk{width:26px;height:26px;flex:none;border:2px solid var(--cyan);background:transparent;color:var(--green);font:700 16px var(--mono);cursor:pointer}
+.tchk:disabled{cursor:default;opacity:.8}
+.task.ok .tchk{border-color:var(--green)}
+@media(max-width:820px){.wrap{grid-template-columns:1fr}nav{position:fixed;left:0;top:54px;width:85%;max-width:320px;z-index:6;transform:translateX(-105%);transition:transform .2s}nav.open{transform:none}.menu-btn{display:block}}
+</style>
+</head>
+<body>
+<div class="top">
+  <button class="menu-btn" id="menuBtn" aria-label="Abrir menú">MENÚ</button>
+  <div class="brand">GHOST<b>//</b>ESTUDIO</div>
+  <div class="pomo" id="pomo" role="timer" aria-live="off">
+    <span class="ph" id="pPh">Pomodoro</span><span class="clk" id="pClk">25:00</span>
+    <button id="pGo" title="Empezar / pausar">▶ Empezar</button><button id="pSkip" title="Saltar a la siguiente fase">⏭</button><button id="pReset" title="Reiniciar">↺</button>
+    <span class="dots" id="pDots" title="Pomodoros de hoy"></span>
+  </div>
+  <div class="count" id="count"></div>
+</div>
+<div class="wrap">
+  <nav id="nav" aria-label="Temas"></nav>
+  <main id="main" tabindex="-1"></main>
+</div>
+<script>
+const DATA = {"docs": [{"group": "Lecciones guiadas", "title": "Lección 1 · Git paso a paso", "kind": "lesson", "md": "# Lección 1 · Git paso a paso\n@tema: Tema 1 · Git desde cero\n\nImagina que escribes un trabajo y guardas `trabajo-final.doc`, `trabajo-final-2.doc`,\n`trabajo-final-ahora-si.doc`… **Git** hace eso por ti, pero bien: guarda cada versión\ncon un mensaje y te deja volver a cualquiera.\n\n---\n\nCada versión guardada se llama **commit**. Antes de hacer commit, eliges qué cambios\nentran usando `git add`. Es como meter cosas en una caja antes de cerrarla.\n\n?? Has cambiado `index.html` pero aún no has hecho nada más. ¿Está ya en el historial?\nA) Sí, Git lo guarda solo\nB) No, primero hay que hacer `git add` y después `git commit` *\nC) Solo si cierro el editor\n!! Git no guarda nada por su cuenta: `add` prepara el cambio y `commit` lo guarda en el historial.\n\n---\n\nPara saber en qué punto estás, usa siempre `git status`: te dice qué has cambiado,\nqué está preparado y en qué rama estás.\n\n?? ¿Qué comando usarías para ver qué archivos están preparados para el próximo commit?\nA) git log\nB) git status *\nC) git push\n!! `git status` es tu brújula; `git log` enseña commits ya hechos y `git push` los sube a un servidor.\n\n---\n\nUna **rama** es una copia paralela del proyecto para probar cosas sin romper lo que funciona.\nSe crea con `git switch -c nombre` y se une a la principal con `git merge nombre`.\n\n?? Quieres probar un diseño nuevo sin tocar la versión buena. ¿Qué haces?\nA) Crear una rama, trabajar en ella y fusionarla si sale bien *\nB) Borrar la carpeta y empezar de cero\nC) Hacer commit directamente en la principal y cruzar los dedos\n!! Para eso existen las ramas: si el experimento sale mal, borras la rama y la principal sigue intacta.\n"}, {"group": "Guía", "title": "Cómo estudiar con esta web", "kind": "doc", "md": "# Cómo estudiar con esta web\n\n## Las 4 reglas\n\n1. **Pomodoro.** 25 minutos de foco con el móvil lejos y 5 de descanso. Cada cuatro, un descanso largo.\n   El temporizador está arriba a la derecha.\n2. **Recordar, no releer.** Después de leer un apartado, ciérralo y explica en voz alta lo que recuerdas.\n   Lo que cuesta recordar es lo que más se fija.\n3. **Repaso espaciado.** Empieza cada sesión con las flashcards pendientes. Lo que fallas vuelve pronto;\n   lo que aciertas, cada vez más tarde.\n4. **Hacer, no mirar.** Haz los ejercicios antes de abrir las soluciones.\n\n## Orden de una sesión\n\nFlashcards (10 min) → lección o tema (1 pomodoro) → ejercicios y test (1-2 pomodoros) → apunta lo fallado.\n\n## Cómo añadir tu propio temario\n\nEscribe tus `.md` en `contenido/` siguiendo los ejemplos y haz doble clic en `ACTUALIZAR-WEB.cmd`.\nEl formato completo está en el README del proyecto.\n"}, {"group": "Temas", "title": "Tema 1 · Git desde cero", "kind": "doc", "md": "# Tema 1 · Git desde cero\n\n## 1. Resumen en 2 minutos\n\n**Git** guarda el historial de un proyecto como una serie de fotos llamadas **commits**.\nCada commit sabe quién lo hizo, cuándo y qué cambió. Trabajas en tres zonas:\n\n| Zona | Qué hay | Comando para pasar a la siguiente |\n|---|---|---|\n| Directorio de trabajo | tus archivos tal cual | `git add archivo` |\n| Área de preparación (*staging*) | lo que entrará en el próximo commit | `git commit -m \"mensaje\"` |\n| Repositorio | el historial guardado | `git push` (si hay remoto) |\n\n> Idea clave: **nada entra en el historial hasta que haces commit**.\n\n## 2. Comandos que usarás todos los días\n\n```bash\ngit init                 # convierte la carpeta en un repositorio\ngit status               # qué ha cambiado y qué está preparado\ngit add .                # prepara todos los cambios\ngit commit -m \"Añade el menú\"\ngit log --oneline        # historial resumido\ngit switch -c nueva-rama # crea una rama y se cambia a ella\ngit merge nueva-rama     # trae los cambios de esa rama a la actual\n```\n\n## 3. Ramas en una frase\n\nUna **rama** es una línea de trabajo independiente. Pruebas cosas en una rama y, si salen bien,\nlas **fusionas** (`merge`) con la principal. Si salen mal, la borras y no ha pasado nada.\n\n## 4. Ejercicios (hazlos antes de mirar la solución)\n\n1. Crea una carpeta, conviértela en repositorio y haz un primer commit con un `README.md`.\n2. Crea la rama `estilos`, cambia un archivo, haz commit y fusiónala con `main`.\n3. ¿Qué comando te dice qué archivos has cambiado pero aún no has preparado?\n\n<details><summary>Soluciones<\/summary>\n\n1. `git init` → crea `README.md` → `git add README.md` → `git commit -m \"Primer commit\"`.\n2. `git switch -c estilos` → cambia → `git commit -am \"Estilos\"` → `git switch main` → `git merge estilos`.\n3. `git status`.\n\n<\/details>\n\n## 5. Test tipo examen\n\n1. ¿Qué hace `git add`? a) Guarda un commit b) Prepara cambios para el próximo commit c) Sube cambios al servidor\n2. ¿Qué comando muestra el historial resumido? a) git status b) git log --oneline c) git diff\n3. Una rama sirve para... a) Borrar el historial b) Trabajar en una línea independiente c) Comprimir archivos\n4. V/F: Un cambio que solo está en el directorio de trabajo ya forma parte del historial.\n5. ¿Con qué comando traes los cambios de otra rama a la actual? a) git merge b) git init c) git clone\n6. V/F: `git switch -c rama` crea la rama y se cambia a ella.\n\n<details><summary>Soluciones<\/summary>\n1b · 2b · 3b · 4F · 5a · 6V\n<\/details>\n\n## 6. Flashcards (tapa la respuesta y contesta en voz alta)\n\n| Pregunta | Respuesta |\n|---|---|\n| ¿Qué es un commit? | Una foto del proyecto con autor, fecha y mensaje |\n| ¿Para qué sirve el área de preparación? | Para elegir qué cambios entran en el próximo commit |\n| Comando para ver qué ha cambiado | `git status` |\n| Comando para crear una rama y cambiarte a ella | `git switch -c nombre` |\n| ¿Qué hace `git merge`? | Une los cambios de otra rama con la actual |\n"}, {"group": "Temas", "title": "Tema 2 · HTML esencial", "kind": "doc", "md": "# Tema 2 · HTML esencial\n\n## 1. Resumen en 2 minutos\n\n**HTML** describe la *estructura* de una página: qué es un título, qué es un párrafo, qué es un enlace.\nEl aspecto (colores, tamaños) es cosa de **CSS**, y el comportamiento, de **JavaScript**.\n\n```html\n<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Mi página<\/title>\n  <\/head>\n  <body>\n    <h1>Hola<\/h1>\n    <p>Esto es un párrafo con un <a href=\"https://example.com\">enlace<\/a>.<\/p>\n  <\/body>\n<\/html>\n```\n\n## 2. Etiquetas que más se usan\n\n| Etiqueta | Para qué |\n|---|---|\n| `<h1>`…`<h6>` | títulos, de más a menos importante |\n| `<p>` | párrafo |\n| `<a href=\"…\">` | enlace |\n| `<img src=\"…\" alt=\"…\">` | imagen (el `alt` describe la imagen) |\n| `<ul>` / `<ol>` + `<li>` | listas sin y con números |\n| `<header>`, `<main>`, `<footer>` | zonas de la página (HTML semántico) |\n\n## 3. Ejercicios\n\n1. Escribe una página con un título, dos párrafos y una lista de tres elementos.\n2. Añade una imagen con su texto alternativo.\n\n<details><summary>Soluciones<\/summary>\n\n1. `<h1>…<\/h1><p>…<\/p><p>…<\/p><ul><li>…<\/li><li>…<\/li><li>…<\/li><\/ul>`\n2. `<img src=\"foto.png\" alt=\"Descripción de la foto\">`\n\n<\/details>\n\n## 4. Test tipo examen\n\n1. ¿Qué lenguaje se encarga del aspecto visual? a) HTML b) CSS c) SQL\n2. ¿Qué atributo describe una imagen para quien no la ve? a) src b) alt c) href\n3. ¿Qué etiqueta crea un enlace? a) <a> b) <link> c) <p>\n4. V/F: `<h6>` es el título más importante.\n5. ¿Dónde va el `<title>` de la página? a) En <body> b) En <head> c) En <footer>\n\n<details><summary>Soluciones<\/summary>\n1b · 2b · 3a · 4F · 5b\n<\/details>\n\n## 5. Flashcards\n\n| Pregunta | Respuesta |\n|---|---|\n| ¿Qué describe HTML? | La estructura y el significado del contenido |\n| ¿Para qué sirve `alt` en una imagen? | Describe la imagen (accesibilidad y si no carga) |\n| Lista con números | `<ol>` con `<li>` dentro |\n| ¿Dónde va el `<meta charset>`? | Dentro de `<head>` |\n"}, {"group": "Apuntes", "title": "Mis fallos (apuntes)", "kind": "doc", "md": "# Mis fallos (apuntes)\n\nApunta aquí lo que fallas en los tests y por qué. Es lo más valioso para el repaso final.\n\n- (ejemplo) Confundí `git log` con `git status`: `status` = estado actual, `log` = historial.\n"}], "nombre": "", "examenes": [{"n": "Git", "fecha": "2027-01-03T10:00"}, {"n": "HTML", "fecha": "2027-01-10T10:00"}], "tareas": {"2026-12-13": [{"k": "L", "p": "Lección 1"}, {"k": "T", "p": "Tema 1"}], "2026-12-14": [{"k": "R"}, {"k": "X", "t": "Ejercicios del Tema 1 (con soluciones)", "p": "Tema 1"}], "2026-12-15": [{"k": "R"}, {"k": "T", "p": "Tema 2"}, {"k": "F"}]}, "plan": [{"date": "2026-12-14", "time": "10:00", "title": "Repaso de Git"}, {"date": "2026-12-15", "time": "10:00", "title": "HTML esencial"}, {"date": "2026-12-17", "time": "18:00", "title": "Simulacro corto"}]};
+const EXAMS=(DATA.examenes||[]).map(e=>({n:e.n,d:new Date(e.fecha)})).filter(e=>!isNaN(e.d));
+const NOMBRE=DATA.nombre||"";
+const PLAN=DATA.plan||[];
+const MEM={};const LS={get:(k,d)=>{try{const v=localStorage.getItem("gest:"+k);return v===null?d:JSON.parse(v)}catch{return k in MEM?MEM[k]:d}},set:(k,v)=>{MEM[k]=v;try{localStorage.setItem("gest:"+k,JSON.stringify(v))}catch{}}};
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const hash=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return "h"+(h>>>0).toString(36)};
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const dayKey=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+
+function countdown(){const t=today();document.getElementById("count").innerHTML=EXAMS.map(e=>{const x=new Date(e.d);x.setHours(0,0,0,0);const n=Math.round((x-t)/864e5);return `<span class="chip">${e.n} · <strong>${n>0?n+" días":n===0?"HOY":"hecho"}</strong></span>`}).join("")+`<span class="chip">Repaso hoy · <strong>${dueCards().length}</strong></span>`}
+
+/* ---------- markdown ---------- */
+function inline(s){
+  s=esc(s);
+  s=s.replace(/`([^`]+)`/g,(m,c)=>"<code>"+c+"</code>");
+  s=s.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/(^|[^*])\*([^*\s][^*]*)\*/g,"$1<em>$2</em>");
+  s=s.replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+  s=s.replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g,'$1<a href="$2" target="_blank" rel="noopener">$2</a>');
+  return s}
+function md(src){
+  const L=src.replace(/\r/g,"").split("\n");let o=[],i=0;
+  const cells=l=>l.trim().replace(/^\||\|$/g,"").split(/(?<!\\)\|/).map(c=>inline(c.trim().replace(/\\\|/g,"|")));
+  while(i<L.length){let l=L[i];
+    if(/^```/.test(l)){let b=[];i++;while(i<L.length&&!/^```/.test(L[i]))b.push(L[i++]);i++;o.push("<pre><code>"+esc(b.join("\n"))+"</code></pre>");continue}
+    let m;
+    if(m=l.match(/^<details><summary>(.*?)<\/summary>\s*$/)){o.push("<details><summary>"+inline(m[1])+"</summary>");i++;continue}
+    if(/^<\/details>/.test(l.trim())){o.push("</details>");i++;continue}
+    if(m=l.match(/^(#{1,4})\s+(.*)/)){const n=m[1].length;o.push(`<h${n}>${inline(m[2])}</h${n}>`);i++;continue}
+    if(/^\s*\|/.test(l)&&i+1<L.length&&/^\s*\|[\s:|-]+\|\s*$/.test(L[i+1])){const h=cells(l);i+=2;let rows=[];while(i<L.length&&/^\s*\|/.test(L[i]))rows.push(cells(L[i++]));o.push("<table><thead><tr>"+h.map(c=>"<th>"+c+"</th>").join("")+"</tr></thead><tbody>"+rows.map(r=>"<tr>"+r.map(c=>"<td>"+c+"</td>").join("")+"</tr>").join("")+"</tbody></table>");continue}
+    if(/^>\s?/.test(l)){let b=[];while(i<L.length&&/^>\s?/.test(L[i]))b.push(L[i++].replace(/^>\s?/,""));o.push("<blockquote>"+b.map(inline).join("<br>")+"</blockquote>");continue}
+    if(/^\s*[-*]\s+/.test(l)){let b=[];while(i<L.length&&/^\s*[-*]\s+/.test(L[i]))b.push("<li>"+inline(L[i++].replace(/^\s*[-*]\s+/,""))+"</li>");o.push("<ul>"+b.join("")+"</ul>");continue}
+    if(/^\s*\d+\.\s+/.test(l)){let b=[];while(i<L.length&&(/^\s*\d+\.\s+/.test(L[i])||/^\s{3,}\S/.test(L[i]))){if(/^\s*\d+\.\s+/.test(L[i]))b.push(inline(L[i].replace(/^\s*\d+\.\s+/,"")));else b[b.length-1]+="<br>"+inline(L[i].trim());i++}o.push("<ol>"+b.map(x=>"<li>"+x+"</li>").join("")+"</ol>");continue}
+    if(!l.trim()){i++;continue}
+    let b=[];while(i<L.length&&L[i].trim()&&!/^(#|```|>|\s*[-*]\s|\s*\d+\.\s|\s*\||<\/?details)/.test(L[i]))b.push(L[i++]);
+    if(b.length)o.push("<p>"+inline(b.join(" "))+"</p>");else{o.push("<p>"+inline(l)+"</p>");i++}
+  }
+  return o.join("\n")}
+
+/* ---------- sections, tests, flashcards ---------- */
+function split(src){const parts=[];let cur={title:"",body:[]};for(const l of src.replace(/\r/g,"").split("\n")){const m=l.match(/^##\s+(.*)/);if(m){parts.push(cur);cur={title:m[1],body:[]}}else cur.body.push(l)}parts.push(cur);return parts}
+function parseQuiz(body){
+  const txt=body.join("\n");const sol=(txt.match(/<details>[\s\S]*?<\/details>/)||[""])[0];
+  const ans={};for(const m of sol.matchAll(/(\d+)\s*([a-dVF])\b/g))ans[m[1]]=m[2];
+  const qs=[];for(const l of txt.split(/<details>/)[0].split("\n")){const m=l.match(/^(\d+)\.\s+(.*)/);if(!m)continue;const n=m[1];let t=m[2];
+    if(/^V\/F:/.test(t))qs.push({n,t:t.replace(/^V\/F:\s*/,""),opts:[["V","Verdadero"],["F","Falso"]],a:ans[n],vf:1});
+    else{const p=t.split(/\s([a-d])\)\s/);if(p.length<5)continue;const opts=[];for(let k=1;k<p.length;k+=2)opts.push([p[k],p[k+1]]);qs.push({n,t:p[0],opts,a:ans[n]})}}
+  return qs.filter(q=>q.a)}
+function parseCards(body,topic){const out=[];for(const l of body){if(!/^\s*\|/.test(l)||/^\s*\|[\s:|-]+\|\s*$/.test(l))continue;const c=l.trim().replace(/^\||\|$/g,"").split(/(?<!\\)\|/).map(x=>x.trim().replace(/\\\|/g,"|"));if(c.length<2||/^pregunta$/i.test(c[0]))continue;out.push({id:hash(topic+c[0]),f:c[0],b:c[1],topic})}return out}
+function allCards(){let a=[];for(const d of DATA.docs)for(const s of split(d.md))if(/flashcard/i.test(s.title))a=a.concat(parseCards(s.body,d.title));return a}
+const BOX_DAYS=[0,1,3,7,14];
+function dueCards(){const st=LS.get("cards",{}),done=LS.get("done",{});const t=today().getTime();return allCards().filter(c=>{const s=st[c.id];return s?s.due<=t:!!done[c.topic]})}
+
+function renderQuiz(qs,docTitle){
+  const id="qz"+Math.random().toString(36).slice(2);
+  const html=`<div class="quiz" id="${id}"><div class="row"><span class="score" id="${id}s">0 / ${qs.length}</span><button class="btn" data-reset="${id}">Repetir test</button></div>`+qs.map(q=>`<div class="q" data-a="${q.a}" data-t="${esc(q.t)}"><p><strong>${q.n}.</strong> ${inline(q.t)}</p><div class="opts ${q.vf?"vf":""}">`+q.opts.map(o=>`<button class="opt" data-k="${o[0]}">${q.vf?"":"<strong>"+o[0]+")</strong> "}${inline(o[1])}</button>`).join("")+`</div></div>`).join("")+`</div>`;
+  setTimeout(()=>{const box=document.getElementById(id);if(!box)return;const upd=()=>{const done=box.querySelectorAll(".q.done").length,ok=box.querySelectorAll(".q.ok").length;document.getElementById(id+"s").textContent=`${ok} bien de ${done} contestadas · ${qs.length} preguntas`+(done===qs.length?` · nota ${(ok*10/qs.length).toFixed(1)}`:"");if(done===qs.length){const T=LS.get("tests",{});T[docTitle]={d:dayKey(new Date()),nota:+(ok*10/qs.length).toFixed(1)};LS.set("tests",T)}};
+    box.addEventListener("click",e=>{const r=e.target.closest("[data-reset]");if(r){box.querySelectorAll(".q").forEach(q=>{q.classList.remove("done","ok");q.querySelectorAll(".opt").forEach(b=>{b.classList.remove("right","wrong");b.disabled=false})});upd();return}
+      const b=e.target.closest(".opt");if(!b)return;const q=b.closest(".q");if(q.classList.contains("done"))return;q.classList.add("done");const a=q.dataset.a;q.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.dataset.k===a)x.classList.add("right")});
+      if(b.dataset.k===a)q.classList.add("ok");else{b.classList.add("wrong");const f=LS.get("fallos",[]);f.unshift({d:dayKey(new Date()),tema:docTitle,q:q.dataset.t,ok:q.querySelector(`.opt[data-k="${a}"]`).textContent.trim()});LS.set("fallos",f.slice(0,300))}upd()})},0);
+  return html}
+
+function renderDoc(d){
+  let h="";for(const s of split(d.md)){const body=s.body.join("\n");
+    if(s.title)h+=`<h2>${inline(s.title)}</h2>`;
+    if(/test/i.test(s.title)){const qs=parseQuiz(s.body);if(qs.length){h+=`<p class="muted">Pulsa la respuesta. Las que falles se guardan en «Mis fallos».</p>`+renderQuiz(qs,d.title);continue}}
+    if(/flashcard/i.test(s.title)){const cs=parseCards(s.body,d.title);h+=`<div class="row"><button class="btn y" data-go="repaso:${esc(d.title)}">Repasar estas ${cs.length} tarjetas</button></div>`+md(body);continue}
+    h+=md(body)}
+  const done=LS.get("done",{});
+  h+=`<div class="panel row"><button class="btn g" data-done="${esc(d.title)}">${done[d.title]?"✓ Estudiado (pulsa para desmarcar)":"Marcar tema como estudiado"}</button><span class="muted">Truco: antes de leer, intenta responder el test. Después de leer, otra vez.</span></div>`;
+  return h}
+
+
+/* ---------- lecciones guiadas ---------- */
+function parseLesson(src){const meta={};const body=src.replace(/\r/g,"").split("\n").filter(l=>{const m=l.match(/^@(\w+):\s*(.*)$/);if(m){meta[m[1]]=m[2].trim();return false}return true}).join("\n");
+  const steps=body.split(/^---\s*$/m).map(chunk=>{const L=chunk.split("\n");let txt=[],q=null,opts=[],fb=[];for(const l of L){let m;
+    if(m=l.match(/^\?\?\s*(.*)$/))q=m[1];else if(q!==null&&(m=l.match(/^([A-D])\)\s+(.*?)\s*$/))){const ok=/\s\*$/.test(m[2])||m[2].endsWith(" *");opts.push({k:m[1],t:m[2].replace(/\s*\*$/,""),ok})}
+    else if(m=l.match(/^!!\s*(.*)$/))fb.push(m[1]);else if(q===null)txt.push(l)}
+    return {txt:txt.join("\n").trim(),q,opts,fb:fb.join(" ")}}).filter(s=>s.txt||s.q);
+  return {meta,steps}}
+function renderLesson(d){const {meta,steps}=parseLesson(d.md.replace(/^#\s+.*\n/,""));const prog=LS.get("lessons",{});let i=Math.min(prog[d.title]?.i||0,steps.length);let answered=false;
+  setTimeout(draw,0);
+  function save(){const p=LS.get("lessons",{});p[d.title]={i,n:steps.length};LS.set("lessons",p)}
+  function draw(){const m=document.getElementById("lsn");if(!m)return;answered=false;
+    if(i>=steps.length){m.innerHTML=`<div class="lstep"><h3 style="margin-top:0">¡Lección terminada! 🎉</h3><p>Lo has hecho paso a paso. Ahora toca comprobar que se ha quedado:</p><ol>${meta.tema?"<li>Haz el <strong>test del tema</strong> (abajo del todo de la página del tema).</li><li>Mañana, empieza por el <strong>repaso de flashcards</strong>.</li>":"<li>Mañana, <strong>repite esta lección</strong> sin mirar las explicaciones: cada fallo te dice qué repasar.</li><li>Haz los <strong>tests</strong> y los <strong>simulacros</strong> de este tema.</li>"}</ol><div class="row">${meta.tema?`<button class="btn y" data-go="doc:${esc(meta.tema)}">Ir al tema y su test</button>`:""}<button class="btn" id="lAgain">Repetir la lección</button></div></div>`;
+      if(meta.tema){const dn=LS.get("done",{});dn[meta.tema]=true;LS.set("done",dn)}
+      document.getElementById("lAgain").onclick=()=>{i=0;save();draw()};save();return}
+    const s=steps[i];
+    m.innerHTML=`<div class="bar"><i style="width:${i*100/steps.length}%"></i></div><p class="muted">Paso ${i+1} de ${steps.length}</p>
+      <div class="lstep">${md(s.txt)}${s.q?`<div class="lq"><div class="qt">${inline(s.q)}</div><div class="lopts">${s.opts.map(o=>`<button class="lopt" data-k="${o.k}"><strong>${o.k})</strong> ${inline(o.t)}</button>`).join("")}</div><div id="lfb"></div></div>`:""}</div>
+      <div class="row"><button class="btn" id="lPrev" ${i?"":"disabled"}>← Anterior</button><button class="btn y" id="lNext" ${s.q?"disabled":""}>Siguiente →</button><span class="muted">Si no sabes, elige la que te parezca: fallando también se aprende.</span></div>`;
+    document.getElementById("lPrev").onclick=()=>{i--;save();draw()};
+    document.getElementById("lNext").onclick=()=>{i++;save();draw();window.scrollTo(0,0)};
+    m.querySelectorAll(".lopt").forEach(b=>b.onclick=()=>{if(answered)return;answered=true;const o=s.opts.find(x=>x.k===b.dataset.k);
+      m.querySelectorAll(".lopt").forEach(x=>{x.disabled=true;if(s.opts.find(y=>y.k===x.dataset.k).ok)x.classList.add("right")});
+      if(!o.ok){b.classList.add("wrong");const f=LS.get("fallos",[]);f.unshift({d:dayKey(new Date()),tema:d.title,q:s.q,ok:s.opts.filter(y=>y.ok).map(y=>y.t).join(" / ")});LS.set("fallos",f.slice(0,300))}
+      const praise=["¡Bien! 🎯","¡Eso es! ✅","¡Correcto!","¡Muy bien!","¡Perfecto!"];
+      document.getElementById("lfb").innerHTML=`<div class="fb ${o.ok?"":"bad"}"><strong>${o.ok?praise[i%praise.length]:"Casi. La buena es la verde."}</strong> ${inline(s.fb||"")}</div>`;
+      document.getElementById("lNext").disabled=false;document.getElementById("lNext").focus()})}
+  return `<h1>${esc(d.title)}</h1><p class="muted">Una idea cada vez. Lee, contesta y sigue. Tu avance se guarda solo.</p><div class="lesson" id="lsn"></div>`}
+
+/* ---------- views ---------- */
+let current="inicio";
+
+/* ---------- tareas del día ---------- */
+const R={k:"R"},F={k:"F"};const L=p=>({k:"L",p}),T=p=>({k:"T",p}),X=(t,p)=>({k:"X",t,p});
+const TAREAS=DATA.tareas||{};
+const findDoc=p=>p&&DATA.docs.find(d=>d.title.startsWith(p));
+function taskInfo(x,day){const lp=LS.get("lessons",{}),ts=LS.get("tests",{});let d,t,go="",auto=false;
+  if(x.k==="R"){t=`Repaso de flashcards (${dueCards().length} pendientes)`;go="repaso:";auto=dueCards().length===0;if(auto)t="Repaso de flashcards (nada pendiente)"}
+  else if(x.k==="F"){t="Repasa «Mis fallos» y vuelve a contestar esas preguntas";go="fallos"}
+  else if(x.k==="L"){d=findDoc(x.p);t="Lección guiada: "+(d?d.title:x.p);go=d?"doc:"+d.title:"";const p=d&&lp[d.title];auto=!!(p&&p.i>=p.n)}
+  else if(x.k==="T"){d=findDoc(x.p);t="Test: "+(d?d.title:x.p)+" (abajo del todo)";go=d?"doc:"+d.title:"";const r=d&&ts[d.title];auto=!!(r&&r.d===day)}
+  else{t=x.t;if(x.p==="#fallos")go="fallos";else{d=findDoc(x.p);go=d?"doc:"+d.title:""}}
+  return {t,go,auto}}
+function hoyPanel(){const day=dayKey(new Date());const list=TAREAS[day];const ch=LS.get("hoy",{})[day]||{};
+  const plan=PLAN.find(p=>p.date===day);
+  if(!list)return `<div class="panel"><h3 style="margin-top:0">Hoy</h3><p>${plan&&/descanso/i.test(plan.title)?"Hoy toca <strong>descansar</strong>. Descansar también es estudiar: tu cabeza ordena lo aprendido. 😌":"Hoy no tienes tareas en el plan."}</p></div>`;
+  const items=list.map((x,i)=>{const n=taskInfo(x,day);return {...n,i,ok:n.auto||!!ch[i]}});const pend=items.filter(x=>!x.ok),hech=items.filter(x=>x.ok);
+  const row=x=>`<div class="task ${x.ok?"ok":""}"><button class="tchk" data-task="${x.i}" title="${x.ok?"Desmarcar":"Marcar como hecho"}" ${x.auto?"disabled":""}>${x.ok?"✓":""}</button><span class="tt">${esc(x.t)}${x.auto?' <span class="muted">(automático)</span>':""}</span>${x.go&&!x.ok?`<button class="btn" data-go="${esc(x.go)}">Abrir →</button>`:""}</div>`;
+  return `<div class="panel hoy"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Hoy toca${plan?": <span class=muted>"+esc(plan.title.replace(/^Estudio:\s*/,""))+"</span>":""}</h3><span class="score">${hech.length} de ${items.length} hechas</span></div>
+  <div class="bar"><i style="width:${hech.length*100/items.length}%"></i></div>
+  ${pend.length?pend.map(row).join(""):`<p style="font-size:18px">¡Día completado! 🎉 Buen trabajo${NOMBRE?", "+esc(NOMBRE):""}. Mañana más.</p>`}
+  ${hech.length?`<details ${pend.length?"":"open"}><summary class="muted">Hecho hoy (${hech.length})</summary>${hech.map(row).join("")}</details>`:""}
+  <p class="muted" style="margin-bottom:0">Las lecciones, el test del día y el repaso se marcan solos al terminarlos. Lo demás, márcalo tú con la casilla.</p></div>`}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-task]");if(!b)return;const day=dayKey(new Date());const H=LS.get("hoy",{});H[day]=H[day]||{};H[day][b.dataset.task]=!H[day][b.dataset.task];LS.set("hoy",H);go(current)});
+
+function home(){
+  const t=dayKey(new Date());const next=PLAN.filter(p=>p.date>=t).slice(0,6);
+  return `<h1>Hola${NOMBRE?", "+esc(NOMBRE):""}</h1><p class="muted">Tu centro de estudio. Funciona sin internet y guarda tu progreso en este navegador.</p>
+  ${hoyPanel()}<div class="panel"><h3 style="margin-top:0">Próximos días</h3>${next.filter(p=>p.date!==t).length?next.filter(p=>p.date!==t).slice(0,5).map(p=>`<div class="row" style="margin:6px 0"><span class="chip ${p.date===t?"today":""}">${p.date.slice(8)}/${p.date.slice(5,7)} ${p.time||""}</span> <span>${esc(p.title)}</span></div>`).join(""):"<p>Sin sesiones pendientes.</p>"}</div>
+  <div class="panel row"><button class="btn y" data-go="repaso:">Repaso de flashcards (${dueCards().length} pendientes)</button><button class="btn r" data-go="fallos">Mis fallos</button></div>
+  <h2>Empieza aquí: lecciones guiadas</h2><p class="muted">Como estudiar con un compañero: te explico una cosa, te pregunto y seguimos.</p><div class="grid">${DATA.docs.filter(d=>d.kind==="lesson").map(d=>tile(d,true)).join("")||"<p class=muted>Pronto.</p>"}</div><h2>Temas (resumen, ejercicios y test)</h2><div class="grid">${DATA.docs.filter(d=>d.group!=="Guía"&&d.kind!=="lesson").map(d=>tile(d)).join("")}</div>`}
+function tile(d,les){const done=LS.get("done",{})[d.title];const p=LS.get("lessons",{})[d.title];const sub=les?(p?(p.i>=p.n?"✓ terminada":`paso ${p.i+1} de ${p.n}`):"sin empezar"):esc(d.group)+(done?" · ✓ estudiado":"");return `<div class="tile ${les?"start":""}" data-go="doc:${esc(d.title)}"><div class="t">${esc(d.title)}</div><div class="s">${sub}</div></div>`}
+function repaso(topic){
+  let cards=dueCards();if(topic)cards=allCards().filter(c=>c.topic===topic);
+  if(!cards.length)return `<h1>Repaso</h1><div class="panel"><p>No te queda ninguna tarjeta para hoy.</p><p class="muted">El repaso del día incluye las tarjetas de los temas que marques como «estudiado» (botón al final de cada tema) y las que ya hayas repasado. También puedes repasar un tema concreto desde su página.</p></div>`;
+  cards.sort(()=>Math.random()-.5);let i=0,flip=false,ok=0;
+  setTimeout(draw,0);
+  function draw(){const m=document.getElementById("rp");if(!m)return;
+    if(i>=cards.length){m.innerHTML=`<div class="panel"><h3 style="margin-top:0">¡Terminado!</h3><p>${ok} de ${cards.length} las sabías. Las que no, vuelven mañana.</p><button class="btn" data-go="inicio">Volver al inicio</button></div>`;countdown();return}
+    const c=cards[i];m.innerHTML=`<div class="bar"><i style="width:${i*100/cards.length}%"></i></div><p class="muted">${i+1} / ${cards.length} · ${esc(c.topic)}</p>
+      <div class="card" id="cd"><span class="lab">Pregunta · di la respuesta en voz alta y pulsa para girar</span><div class="front">${inline(c.f)}</div>${flip?`<div class="back">${inline(c.b)}</div>`:""}</div>
+      <div class="row" style="margin-top:12px">${flip?`<button class="btn g" id="si">La sabía</button><button class="btn r" id="no">No la sabía</button>`:`<button class="btn" id="gira">Ver respuesta</button>`}</div>`;
+    const g=()=>{flip=true;draw()};document.getElementById("cd").onclick=g;const gb=document.getElementById("gira");if(gb)gb.onclick=g;
+    const st=LS.get("cards",{});const set=good=>{const s=st[c.id]||{box:0};s.box=good?Math.min(s.box+1,4):1;s.due=today().getTime()+BOX_DAYS[s.box]*864e5;st[c.id]=s;LS.set("cards",st);if(good)ok++;i++;flip=false;draw()};
+    const si=document.getElementById("si"),no=document.getElementById("no");if(si){si.onclick=()=>set(true);no.onclick=()=>set(false)}}
+  return `<h1>Repaso${topic?": "+esc(topic):" del día"}</h1><p class="muted">Repetición espaciada: lo que sabes vuelve en 3, 7 y 14 días; lo que no, mañana.</p><div id="rp"></div>`}
+function fallos(){const f=LS.get("fallos",[]);const doc=DATA.docs.find(d=>d.title==="Mis fallos (apuntes)");
+  return `<h1>Mis fallos</h1><p class="muted">Lo más valioso para el repaso final: repásalo antes de cada simulacro.</p><div class="panel"><h3 style="margin-top:0">Fallados en los tests de esta página (${f.length})</h3>${f.length?`<table><thead><tr><th>Día</th><th>Tema</th><th>Pregunta</th><th>Correcta</th></tr></thead><tbody>${f.map(x=>`<tr><td>${x.d}</td><td>${esc(x.tema)}</td><td>${inline(x.q)}</td><td>${inline(x.ok)}</td></tr>`).join("")}</tbody></table><button class="btn r" id="clr">Borrar lista</button>`:"<p>Aún nada. ¡Así se empieza!</p>"}</div>${doc?md(doc.md):""}`}
+
+function navHTML(){const groups={};for(const d of DATA.docs)(groups[d.group]=groups[d.group]||[]).push(d);const done=LS.get("done",{});
+  let h=`<button data-go="inicio" class="${current==="inicio"?"on":""}">Inicio</button><button data-go="repaso:" class="${current==="repaso:"?"on":""}">Repaso de flashcards <span class="ok">${dueCards().length}</span></button><button data-go="fallos" class="${current==="fallos"?"on":""}">Mis fallos</button>`;
+  for(const g in groups){h+=`<h4>${esc(g)}</h4>`+groups[g].filter(d=>d.title!=="Mis fallos (apuntes)").map(d=>`<button data-go="doc:${esc(d.title)}" class="${current==="doc:"+d.title?"on":""}">${esc(d.title)}${done[d.title]?'<span class="ok">✓</span>':""}</button>`).join("")}
+  return h}
+function go(v){current=v;const m=document.getElementById("main");let h;
+  if(v==="inicio")h=home();else if(v.startsWith("repaso:"))h=repaso(v.slice(7));else if(v==="fallos")h=fallos();
+  else{const d=DATA.docs.find(x=>"doc:"+x.title===v);h=d?(d.kind==="lesson"?renderLesson(d):renderDoc(d)):home()}
+  m.innerHTML=h;document.getElementById("nav").innerHTML=navHTML();document.getElementById("nav").classList.remove("open");countdown();window.scrollTo(0,0);LS.set("last",v);
+  const c=document.getElementById("clr");if(c)c.onclick=()=>{if(confirm("¿Borrar la lista de fallos?")){LS.set("fallos",[]);go("fallos")}}}
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){go(g.dataset.go);return}
+  const dn=e.target.closest("[data-done]");if(dn){const d=LS.get("done",{});d[dn.dataset.done]=!d[dn.dataset.done];LS.set("done",d);go(current)}});
+document.getElementById("menuBtn").onclick=()=>document.getElementById("nav").classList.toggle("open");
+go(LS.get("last","inicio"));
+/* ---------- pomodoro ---------- */
+const POMO={focus:25*60,brk:5*60,long:20*60,label:{focus:"Foco",brk:"Descanso",long:"Descanso largo"},tips:{focus:"Móvil lejos. Solo este tema.",brk:"Levántate, agua, mira lejos.",long:"Descanso largo: 20 min de verdad."}};
+let P=LS.get("pomo",null);
+if(!P||P.day!==dayKey(new Date()))P={day:dayKey(new Date()),phase:"focus",left:POMO.focus,end:0,run:false,done:0,cycle:0};
+const pfmt=n=>String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");
+function pLeft(){return P.run?Math.max(0,Math.round((P.end-Date.now())/1000)):P.left}
+function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)();[0,0.35,0.7].forEach((t,i)=>{const o=a.createOscillator(),g=a.createGain();o.type="sine";o.frequency.value=i===2?988:784;g.gain.setValueAtTime(0.0001,a.currentTime+t);g.gain.exponentialRampToValueAtTime(0.25,a.currentTime+t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,a.currentTime+t+0.3);o.connect(g).connect(a.destination);o.start(a.currentTime+t);o.stop(a.currentTime+t+0.32)})}catch{}}
+function pNext(auto){if(P.phase==="focus"){if(auto){P.done++;P.cycle++}P.phase=P.cycle>=4?"long":"brk";if(P.phase==="long")P.cycle=0}else P.phase="focus";P.left=POMO[P.phase];P.run=false;P.end=0;LS.set("pomo",P)}
+function pDraw(){const l=pLeft(),ph=document.getElementById("pPh");document.getElementById("pClk").textContent=pfmt(l);ph.textContent=POMO.label[P.phase];ph.className="ph "+(P.phase==="focus"?"focus":"brk");ph.title=POMO.tips[P.phase];
+  document.getElementById("pGo").textContent=P.run?"❚❚ Pausa":(l<POMO[P.phase]?"▶ Seguir":"▶ Empezar");
+  document.getElementById("pDots").innerHTML="Hoy: <b>"+P.done+"</b> 🍅"+" · "+(P.cycle)+"/4";
+  document.title=(P.run?pfmt(l)+" "+POMO.label[P.phase]+" · ":"")+"GHOST//ESTUDIO"}
+function pTick(){if(P.run&&pLeft()<=0){const was=P.phase;pNext(true);beep();const el=document.getElementById("pomo");el.classList.remove("ring");void el.offsetWidth;el.classList.add("ring");
+  try{if(window.Notification&&Notification.permission==="granted")new Notification(was==="focus"?"¡Pomodoro terminado! Toca descansar.":"Descanso terminado. ¡A por otro pomodoro!")}catch{}}pDraw()}
+document.getElementById("pGo").onclick=()=>{if(P.run){P.left=pLeft();P.run=false}else{P.end=Date.now()+pLeft()*1000;P.run=true;try{if(window.Notification&&Notification.permission==="default")Notification.requestPermission()}catch{}}LS.set("pomo",P);pDraw()};
+document.getElementById("pSkip").onclick=()=>{pNext(false);pDraw()};
+document.getElementById("pReset").onclick=()=>{P.left=POMO[P.phase];P.run=false;P.end=0;LS.set("pomo",P);pDraw()};
+setInterval(pTick,1000);pTick();
+
+</script>
+</body>
+</html>
