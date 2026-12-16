@@ -7,6 +7,7 @@
   <img alt="versión" src="https://img.shields.io/badge/v1.0.0-GHOST%2F%2FIDE-ff405c?style=for-the-badge&labelColor=0a0c12">
   <img alt="offline" src="https://img.shields.io/badge/UN%20SOLO%20HTML-SIN%20INTERNET-55f6ff?style=for-the-badge&labelColor=0a0c12">
   <img alt="python" src="https://img.shields.io/badge/GENERADOR-PYTHON%20STDLIB-55f6ff?style=for-the-badge&labelColor=0a0c12">
+  <a href="https://github.com/3spC0d3x/Estudio/actions/workflows/ci.yml"><img alt="tests" src="https://img.shields.io/github/actions/workflow/status/3spC0d3x/Estudio/ci.yml?branch=main&label=TESTS&style=for-the-badge&labelColor=0a0c12"></a>
   <img alt="licencia" src="https://img.shields.io/badge/LICENCIA-MIT-f5e642?style=for-the-badge&labelColor=0a0c12">
 </p>
 
@@ -27,7 +28,7 @@ El progreso se guarda en tu navegador.
   <sub><code>CAPTURAS CON EL TEMARIO DE EJEMPLO (GIT Y HTML)</code></sub>
 </p>
 
-## ▌ `02` · USO
+## ▌ `02` · CÓMO SE USA
 
 - **Solo mirar:** abre `ESTUDIO.html` con doble clic. Ya viene generado con el temario de ejemplo.
 - **Con tu temario:** escribe tus `.md` en `contenido/` y haz doble clic en **`ACTUALIZAR-WEB.cmd`**
@@ -42,6 +43,9 @@ contenido/
   simulacros/*.md  exámenes de práctica (opcional)
   fallos.md        tus apuntes de fallos
 ```
+
+**Pruebas:** `python -m unittest discover -s tests -v` comprueba el generador con el temario de ejemplo. Se
+ejecutan solas en **GitHub Actions** con cada cambio (insignia **TESTS**). Historial en [CHANGELOG.md](CHANGELOG.md).
 
 ## ▌ `03` · FORMATO DE LOS ARCHIVOS
 
