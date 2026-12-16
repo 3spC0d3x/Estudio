@@ -31,6 +31,11 @@ Your progress is saved in your browser.
   <sub><code>SCREENSHOTS WITH THE SAMPLE SYLLABUS (GIT AND HTML)</code></sub>
 </p>
 
+<p align="center">
+  <img src="assets/demo.gif" alt="Animated demo" width="820"><br>
+  <sub><code>DEMO · SAMPLE SYLLABUS</code></sub>
+</p>
+
 > The page and the sample content are in Spanish.
 
 ## ▌ `02` · HOW TO USE IT

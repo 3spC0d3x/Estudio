@@ -31,6 +31,11 @@ El progreso se guarda en tu navegador.
   <sub><code>CAPTURAS CON EL TEMARIO DE EJEMPLO (GIT Y HTML)</code></sub>
 </p>
 
+<p align="center">
+  <img src="assets/demo.gif" alt="Demo animada" width="820"><br>
+  <sub><code>DEMO · TEMARIO DE EJEMPLO</code></sub>
+</p>
+
 ## ▌ `02` · CÓMO SE USA
 
 - **Solo mirar:** abre `ESTUDIO.html` con doble clic. Ya viene generado con el temario de ejemplo.
