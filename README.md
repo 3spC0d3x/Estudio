@@ -1,15 +1,18 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="GHOST//ESTUDIO — offline study page by 3spC0d3x" width="100%">
+  <picture>
+    <source media="(max-width: 600px)" srcset="assets/banner-movil.svg">
+    <img src="assets/banner.svg" alt="ESTUDIO — offline study page, by 3spC0d3x" width="100%">
+  </picture>
 </p>
 
 <p align="center">
-  <img alt="author" src="https://img.shields.io/badge/BY-3spC0d3x-f5e642?style=for-the-badge&labelColor=0a0c12">
-  <img alt="version" src="https://img.shields.io/badge/v1.0.0-GHOST%2F%2FIDE-ff405c?style=for-the-badge&labelColor=0a0c12">
-  <img alt="offline" src="https://img.shields.io/badge/ONE%20HTML%20FILE-NO%20INTERNET-55f6ff?style=for-the-badge&labelColor=0a0c12">
-  <img alt="python" src="https://img.shields.io/badge/GENERATOR-PYTHON%20STDLIB-55f6ff?style=for-the-badge&labelColor=0a0c12">
-  <a href="https://github.com/3spC0d3x/Estudio/actions/workflows/ci.yml"><img alt="tests" src="https://img.shields.io/github/actions/workflow/status/3spC0d3x/Estudio/ci.yml?branch=main&label=TESTS&style=for-the-badge&labelColor=0a0c12"></a>
-  <a href="https://github.com/3spC0d3x/Estudio/actions/workflows/codeql.yml"><img alt="codeql" src="https://img.shields.io/github/actions/workflow/status/3spC0d3x/Estudio/codeql.yml?branch=main&label=CODEQL&style=for-the-badge&labelColor=0a0c12"></a>
-  <img alt="license" src="https://img.shields.io/badge/LICENSE-MIT-f5e642?style=for-the-badge&labelColor=0a0c12">
+  <img alt="author" src="https://img.shields.io/badge/BY-3spC0d3x-ffffff?style=for-the-badge&labelColor=000000">
+  <img alt="version" src="https://img.shields.io/badge/VERSION-1.0.0-2b2b2b?style=for-the-badge&labelColor=000000">
+  <img alt="offline" src="https://img.shields.io/badge/ONE%20HTML%20FILE-NO%20INTERNET-2b2b2b?style=for-the-badge&labelColor=000000">
+  <img alt="python" src="https://img.shields.io/badge/GENERATOR-PYTHON%20STDLIB-2b2b2b?style=for-the-badge&labelColor=000000">
+  <a href="https://github.com/3spC0d3x/Estudio/actions/workflows/ci.yml"><img alt="tests" src="https://img.shields.io/github/actions/workflow/status/3spC0d3x/Estudio/ci.yml?branch=main&label=TESTS&style=for-the-badge&labelColor=000000&color=2b2b2b"></a>
+  <a href="https://github.com/3spC0d3x/Estudio/actions/workflows/codeql.yml"><img alt="codeql" src="https://img.shields.io/github/actions/workflow/status/3spC0d3x/Estudio/codeql.yml?branch=main&label=CODEQL&style=for-the-badge&labelColor=000000&color=2b2b2b"></a>
+  <img alt="license" src="https://img.shields.io/badge/LICENSE-MIT-2b2b2b?style=for-the-badge&labelColor=000000">
 </p>
 
 <p align="center"><b>English</b> · <a href="README.es.md">Español</a></p>
@@ -18,7 +21,7 @@
 
 ---
 
-## ▌ `01` · WHAT IT IS
+## `01 /` What it is
 
 **GHOST//ESTUDIO** turns your Markdown notes into **a single HTML page** for studying offline:
 step-by-step lessons with questions, topics with self-marking tests, flashcards with spaced
@@ -38,7 +41,7 @@ Your progress is saved in your browser.
 
 > The page and the sample content are in Spanish.
 
-## ▌ `02` · HOW TO USE IT
+## `02 /` How to use it
 
 - **Just look:** double-click `ESTUDIO.html`. It comes already built with the sample syllabus.
 - **With your own syllabus:** write your `.md` files in `contenido/` and double-click **`ACTUALIZAR-WEB.cmd`**
@@ -57,7 +60,7 @@ contenido/
 **Tests:** `python -m unittest discover -s tests -v` checks the generator with the sample syllabus. They
 run automatically on **GitHub Actions** on every change (**TESTS** badge), and **CodeQL** scans the code. History in [CHANGELOG.md](CHANGELOG.md).
 
-## ▌ `03` · FILE FORMAT
+## `03 /` File format
 
 **Topic** (`temas/*.md`): `##` sections. A section whose title contains **Test** becomes a test, and
 one that contains **Flashcards** becomes cards. The keywords are the Spanish ones shown below.
@@ -96,14 +99,14 @@ B) No, falta git add y git commit *
 Dates can be absolute (`2027-03-01`) or relative to the day you build the page (`+3`).
 Task types: `L` lesson, `T` topic test, `R` flashcard review, `F` my mistakes, `X` free text.
 
-## ▌ `04` · HOW TO STUDY WITH IT
+## `04 /` How to study with it
 
 1. **Pomodoro:** 25 min of focus + 5 of rest (top right).
 2. **Recall, don't re-read:** answer before looking.
 3. **Spaced repetition:** cards you miss come back soon; cards you get right, later and later.
 4. **Do, don't watch:** exercises before solutions. Whatever you miss goes to «Mis fallos» automatically.
 
-## ▌ `05` · PRIVACY
+## `05 /` Privacy
 
 Everything is local: the page loads nothing from the Internet and keeps progress in the browser's `localStorage`.
 The included syllabus is **a sample written for this repository**; replace it with your own.
@@ -112,6 +115,6 @@ If you publish your copy, don't upload material whose rights belong to others.
 ---
 
 <p align="center">
-  <code>© 2026 3spC0d3x · GHOST//IDE · MIT LICENSE</code><br>
+  <code>© 2026 3spC0d3x · MIT LICENSE</code><br>
   <sub>Use it, change it and share it freely, keeping the copyright notice. See <a href="LICENSE">LICENSE</a>.</sub>
 </p>

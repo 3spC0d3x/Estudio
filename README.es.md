@@ -1,15 +1,18 @@
 ﻿<p align="center">
-  <img src="assets/banner.svg" alt="GHOST//ESTUDIO — web de estudio offline by 3spC0d3x" width="100%">
+  <picture>
+    <source media="(max-width: 600px)" srcset="assets/banner-movil.es.svg">
+    <img src="assets/banner.es.svg" alt="ESTUDIO — web de estudio offline, by 3spC0d3x" width="100%">
+  </picture>
 </p>
 
 <p align="center">
-  <img alt="autor" src="https://img.shields.io/badge/BY-3spC0d3x-f5e642?style=for-the-badge&labelColor=0a0c12">
-  <img alt="versión" src="https://img.shields.io/badge/v1.0.0-GHOST%2F%2FIDE-ff405c?style=for-the-badge&labelColor=0a0c12">
-  <img alt="offline" src="https://img.shields.io/badge/UN%20SOLO%20HTML-SIN%20INTERNET-55f6ff?style=for-the-badge&labelColor=0a0c12">
-  <img alt="python" src="https://img.shields.io/badge/GENERADOR-PYTHON%20STDLIB-55f6ff?style=for-the-badge&labelColor=0a0c12">
-  <a href="https://github.com/3spC0d3x/Estudio/actions/workflows/ci.yml"><img alt="tests" src="https://img.shields.io/github/actions/workflow/status/3spC0d3x/Estudio/ci.yml?branch=main&label=TESTS&style=for-the-badge&labelColor=0a0c12"></a>
-  <a href="https://github.com/3spC0d3x/Estudio/actions/workflows/codeql.yml"><img alt="codeql" src="https://img.shields.io/github/actions/workflow/status/3spC0d3x/Estudio/codeql.yml?branch=main&label=CODEQL&style=for-the-badge&labelColor=0a0c12"></a>
-  <img alt="licencia" src="https://img.shields.io/badge/LICENCIA-MIT-f5e642?style=for-the-badge&labelColor=0a0c12">
+  <img alt="autor" src="https://img.shields.io/badge/BY-3spC0d3x-ffffff?style=for-the-badge&labelColor=000000">
+  <img alt="versión" src="https://img.shields.io/badge/VERSION-1.0.0-2b2b2b?style=for-the-badge&labelColor=000000">
+  <img alt="offline" src="https://img.shields.io/badge/UN%20SOLO%20HTML-SIN%20INTERNET-2b2b2b?style=for-the-badge&labelColor=000000">
+  <img alt="python" src="https://img.shields.io/badge/GENERADOR-PYTHON%20STDLIB-2b2b2b?style=for-the-badge&labelColor=000000">
+  <a href="https://github.com/3spC0d3x/Estudio/actions/workflows/ci.yml"><img alt="tests" src="https://img.shields.io/github/actions/workflow/status/3spC0d3x/Estudio/ci.yml?branch=main&label=TESTS&style=for-the-badge&labelColor=000000&color=2b2b2b"></a>
+  <a href="https://github.com/3spC0d3x/Estudio/actions/workflows/codeql.yml"><img alt="codeql" src="https://img.shields.io/github/actions/workflow/status/3spC0d3x/Estudio/codeql.yml?branch=main&label=CODEQL&style=for-the-badge&labelColor=000000&color=2b2b2b"></a>
+  <img alt="licencia" src="https://img.shields.io/badge/LICENCIA-MIT-2b2b2b?style=for-the-badge&labelColor=000000">
 </p>
 
 <p align="center"><a href="README.md">English</a> · <b>Español</b></p>
@@ -18,7 +21,7 @@
 
 ---
 
-## ▌ `01` · QUÉ ES
+## `01 /` Qué es
 
 **GHOST//ESTUDIO** convierte tus apuntes en Markdown en **una sola página HTML** para estudiar sin
 conexión: lecciones paso a paso con preguntas, temas con test autocorregido, flashcards con repaso
@@ -36,7 +39,7 @@ El progreso se guarda en tu navegador.
   <sub><code>DEMO · TEMARIO DE EJEMPLO</code></sub>
 </p>
 
-## ▌ `02` · CÓMO SE USA
+## `02 /` Cómo se usa
 
 - **Solo mirar:** abre `ESTUDIO.html` con doble clic. Ya viene generado con el temario de ejemplo.
 - **Con tu temario:** escribe tus `.md` en `contenido/` y haz doble clic en **`ACTUALIZAR-WEB.cmd`**
@@ -55,7 +58,7 @@ contenido/
 **Pruebas:** `python -m unittest discover -s tests -v` comprueba el generador con el temario de ejemplo. Se
 ejecutan solas en **GitHub Actions** con cada cambio (insignia **TESTS**). Historial en [CHANGELOG.md](CHANGELOG.md).
 
-## ▌ `03` · FORMATO DE LOS ARCHIVOS
+## `03 /` Formato de los archivos
 
 **Tema** (`temas/*.md`): secciones `##`. Una sección cuyo título contiene **Test** se convierte en test, y
 una que contiene **Flashcards**, en tarjetas.
@@ -94,14 +97,14 @@ B) No, falta git add y git commit *
 Las fechas pueden ser absolutas (`2027-03-01`) o relativas al día en que generas la web (`+3`).
 Tipos de tarea: `L` lección, `T` test de un tema, `R` repaso de flashcards, `F` mis fallos, `X` texto libre.
 
-## ▌ `04` · CÓMO ESTUDIAR CON ELLA
+## `04 /` Cómo estudiar con ella
 
 1. **Pomodoro:** 25 min de foco + 5 de descanso (arriba a la derecha).
 2. **Recordar, no releer:** responde antes de mirar.
 3. **Repaso espaciado:** las tarjetas que fallas vuelven pronto; las que aciertas, cada vez más tarde.
 4. **Hacer, no mirar:** los ejercicios antes que las soluciones. Lo fallado va solo a «Mis fallos».
 
-## ▌ `05` · PRIVACIDAD
+## `05 /` Privacidad
 
 Todo es local: la página no carga nada de Internet y guarda el progreso en el `localStorage` del navegador.
 El temario incluido es **de ejemplo y escrito para este repositorio**; sustitúyelo por el tuyo.
@@ -110,6 +113,6 @@ Si publicas tu copia, no subas material con derechos de terceros.
 ---
 
 <p align="center">
-  <code>© 2026 3spC0d3x · GHOST//IDE · LICENCIA MIT</code><br>
+  <code>© 2026 3spC0d3x · LICENCIA MIT</code><br>
   <sub>Úsalo, cámbialo y compártelo libremente manteniendo el aviso de copyright. Ver <a href="LICENSE">LICENSE</a>.</sub>
 </p>
